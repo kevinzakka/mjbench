@@ -13,6 +13,7 @@ function h(tag, attrs, ...kids) {
     if (v == null || v === false) continue;
     if (k === "class") e.className = v;
     else if (k === "style") e.style.cssText = v;
+    else if (k === "muted") e.muted = v;  // the attribute alone comes too late to allow autoplay
     else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
     else e.setAttribute(k, v === true ? "" : v);
   }
@@ -710,7 +711,7 @@ const OPTION = { humanoid: "default", humanoid_elliptic: "elliptic", humanoid_pg
 function thumb(n) {
   if (MEDIA[n] !== n) return h("span", { class: "thumb none" });
   const t = dark() ? "dark" : "light";
-  return h("video", { class: "thumb", poster: `media/${n}.${t}.jpg`, "data-src": `media/${n}.${t}.webm`, muted: true, loop: true, playsinline: true, preload: "none", "aria-hidden": "true" });
+  return h("video", { class: "thumb", poster: `media/${n}.${t}.jpg`, "data-src": `media/${n}.${t}.mp4`, muted: true, loop: true, playsinline: true, preload: "none", "aria-hidden": "true" });
 }
 const play = (row, on) => {
   const v = row.querySelector("video.thumb");
@@ -795,7 +796,7 @@ function drawScene() {
   const variants = Object.keys(MEDIA).filter((n) => MEDIA[n] === clip && n !== clip && SER[n]);
   const vl = (n) => { let j = A; while (j < B && SER[n].us[j] == null) j++; return FL[n][j] != null && FL[n][B] != null ? FL[n][j] - FL[n][B] : null; };
   put($("scene-meta"),
-    clip ? h("video", { class: "hero", poster: `media/${clip}.${t}.jpg`, src: `media/${clip}.${t}.webm`, muted: true, loop: true, autoplay: true, playsinline: true, "aria-label": `${clip}: the benchmark run` }) : null,
+    clip ? h("video", { class: "hero", poster: `media/${clip}.${t}.jpg`, src: `media/${clip}.${t}.mp4`, muted: true, loop: true, autoplay: true, playsinline: true, "aria-label": `${clip}: the benchmark run` }) : null,
     h("div", { class: "facts" },
       h("div", { class: "big" }, fx(l)),
       h("div", { class: "ab mono" }, h("span", { class: "tag a" }, "A"), ` ${fus(at(a))}  `, h("span", { class: "tag b" }, "B"), ` ${fus(at(B))} µs`),

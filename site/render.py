@@ -26,7 +26,7 @@ from common import resolve  # noqa: E402
 
 CLIP, SHORT, FPS = 8.0, 3.0, 30
 SS = 2  # drawn this much larger than the clip and averaged down
-W, H = 640 * SS, 360 * SS
+W, H = 960 * SS, 540 * SS
 AZIMUTH, ELEVATION, FOVY, MARGIN, SMOOTH = 135.0, -15.0, 40.0, 1.1, 0.5
 VIEW = {"sharpa_baoding": (200.0, -42.0),  # the balls are seen from above the palm
         "g1_pushrod": (65.0, -10.0)}  # it turns half a circle: three-quarters from the front for most of it
@@ -391,7 +391,7 @@ def upof(scene, m):
 def main():
   p = argparse.ArgumentParser()
   p.add_argument("--scenes", default="")
-  p.add_argument("--out", help="directory for the clips (CLIP.THEME.webm, poster CLIP.THEME.jpg) and index.json")
+  p.add_argument("--out", help="directory for the clips (CLIP.THEME.mp4, poster CLIP.THEME.jpg) and index.json")
   p.add_argument("--still", help="the first frame of each clip, light and dark side by side, into this PNG")
   a = p.parse_args()
   cfg = json.load(open(ROOT / "config" / "scenes.json"))
@@ -414,13 +414,15 @@ def main():
     for theme in ("light", "dark"):
       fr = draw(v, states, theme, view=VIEW.get(s["name"], (AZIMUTH, ELEVATION)), up=upof(s, v))
       cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W // SS}x{H // SS}", "-r", str(FPS), "-i", "-",
-             "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "38", "-row-mt", "1", "-an", str(out / f"{s['name']}.{theme}.webm")]
+             "-vf", "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int", "-c:v", "libx264", "-crf", "21", "-preset", "veryslow", "-pix_fmt", "yuv420p",
+             "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-movflags", "+faststart",
+             str(out / f"{s['name']}.{theme}.mp4")]
       subprocess.run(cmd, input=b"".join(f.tobytes() for f in fr), check=True)
       Image.fromarray(fr[0]).save(out / f"{s['name']}.{theme}.jpg", quality=82)
   if a.out and not a.still:
     index = Path(a.out) / "index.json"
     old = json.loads(index.read_text()) if index.exists() else {}
-    index.write_text(json.dumps({**old, **{n: c for n, c in clip.items() if (Path(a.out) / f"{c}.light.webm").exists()}}, indent=1) + "\n")
+    index.write_text(json.dumps({**old, **{n: c for n, c in clip.items() if (Path(a.out) / f"{c}.light.mp4").exists()}}, indent=1) + "\n")
   if a.still:
     sheet = []
     for name, row in rows:
