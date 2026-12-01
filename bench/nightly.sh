@@ -36,6 +36,6 @@ fi
 python3 analysis/build.py --out .cache/check.json
 git add data/
 git diff --cached --quiet && exit 0
-git commit -q -m "data: ${#built[@]} commits through ${todo[-1]}"
+git commit -q -m "Time MuJoCo through $(python3 bench/select_commits.py --newest)"
 [[ "${PUSH:-1}" == 1 ]] && git push -q
 bench/prune.sh

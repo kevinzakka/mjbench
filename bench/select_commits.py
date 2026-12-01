@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Commits to measure, oldest first: select_commits.py --since "3 months ago" | --new"""
+"""Commits to measure, oldest first: select_commits.py --since "3 months ago" | --new; or --newest, the last one measured"""
 
 import argparse
 import json
@@ -26,6 +26,7 @@ def main():
   g = ap.add_mutually_exclusive_group(required=True)
   g.add_argument("--since")
   g.add_argument("--new", action="store_true")
+  g.add_argument("--newest", action="store_true")
   args = ap.parse_args()
   paths = config()["paths"]
   d = DATA / machine()["id"]
@@ -39,6 +40,8 @@ def main():
     pick = [window[0], *[s for s in touched if s not in (window[0], window[-1])], window[-1]]
   else:
     newest = max(have, key=lambda s: json.loads((d / f"{s}.json").read_text())["commit"]["position"])
+    if args.newest:
+      return print(newest)
     pick = revs(f"{newest}..origin/main", "--", *paths)
     again |= {s for s in have if retry(json.loads((d / f"{s}.json").read_text()))}
     pick = [*sorted(again - set(pick), key=position), *pick]
