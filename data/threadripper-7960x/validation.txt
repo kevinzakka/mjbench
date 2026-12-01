@@ -1,0 +1,30 @@
+276 commit x scene pairs re-measured across 16 commits
+|difference|: median 0.81%, p90 2.32%, max 8.84%
+beyond 3 sigma: 9/260 (3.5%; ~0.3% expected if the error bars are right, a few % is tolerable given non-normal noise)
+
+per scene (mean signed difference shows a systematic shift; should be ~0):
+  aloha_pot            n= 16  mean +0.06%  median |d| 0.84%
+  boxpile              n= 16  mean -0.08%  median |d| 0.42%
+  flex_bag             n=  4  mean -0.11%  median |d| 0.20%
+  flex_bunny_shell     n= 16  mean +0.55%  median |d| 1.30%
+  flex_gripper         n= 16  mean -0.48%  median |d| 0.52%
+  g1_pushrod           n= 16  mean +0.03%  median |d| 1.00%
+  go1_terrain          n= 16  mean -1.30%  median |d| 1.39%
+  humanoid             n= 16  mean +0.13%  median |d| 1.40%
+  humanoid100          n= 16  mean +0.26%  median |d| 0.54%
+  humanoid100_threads  n= 16  mean -0.46%  median |d| 1.09%
+  humanoid_cg          n= 16  mean -0.41%  median |d| 1.04%
+  humanoid_elliptic    n= 16  mean -0.27%  median |d| 1.44%
+  humanoid_implicitfast n= 16  mean -0.93%  median |d| 1.16%
+  humanoid_pgs         n= 16  mean -0.07%  median |d| 0.72%
+  humanoid_rk4         n= 16  mean -0.42%  median |d| 1.24%
+  ms_human_walk        n= 16  mean -0.50%  median |d| 0.69%
+  sharpa_baoding       n= 16  mean -0.06%  median |d| 0.41%
+  stonehenge           n= 16  mean -0.09%  median |d| 0.35%
+
+largest differences:
+  c4b061061 flex_bunny_shell      +8.84%  (2.4 sigma)
+  5cb7f8bf4 flex_bunny_shell      -8.40%  (2.3 sigma)
+  afa16414c flex_bunny_shell      +6.25%  (1.4 sigma)
+  3306d1e60 humanoid_pgs          -5.78%  (1.5 sigma)
+  2fec92237 flex_bunny_shell      +4.57%  (0.9 sigma)

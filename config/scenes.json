@@ -1,0 +1,231 @@
+{
+  "reference": "4a8ca04c2",
+  "scenes_rev": "4a8ca04c2",
+  "menagerie_rev": "79a68d4",
+  "paths": [
+    "src/engine",
+    "src/cc",
+    "src/user",
+    "src/xml",
+    "include",
+    "cmake",
+    "CMakeLists.txt"
+  ],
+  "pairs": 5,
+  "slow_run_s": 8,
+  "scenes": [
+    {
+      "name": "humanoid",
+      "path": "mj:model/humanoid/humanoid.xml",
+      "args": [],
+      "nstep": 20000,
+      "covers": "MuJoCo's standard benchmark: the humanoid under testspeed's default control noise; dense tree, floor contacts, Newton",
+      "kind": "workload",
+      "worker": 6,
+      "group": "rigid"
+    },
+    {
+      "name": "humanoid_elliptic",
+      "path": "mj:model/humanoid/humanoid.xml",
+      "args": [
+        "--cone=Elliptic"
+      ],
+      "nstep": 20000,
+      "covers": "dense elliptic cone Newton Hessians",
+      "kind": "probe",
+      "worker": 5,
+      "group": "rigid"
+    },
+    {
+      "name": "humanoid_pgs",
+      "path": "mj:model/humanoid/humanoid.xml",
+      "args": [
+        "--solver=PGS",
+        "--cone=Elliptic"
+      ],
+      "nstep": 20000,
+      "covers": "dual (PGS) solver, 3D contact blocks",
+      "kind": "probe",
+      "worker": 2,
+      "group": "rigid"
+    },
+    {
+      "name": "humanoid100",
+      "path": "mj:model/humanoid/humanoid100.xml",
+      "args": [],
+      "nstep": 1500,
+      "covers": "many DoF, sparse, islands, many contacts",
+      "kind": "workload",
+      "worker": 4,
+      "group": "rigid"
+    },
+    {
+      "name": "humanoid100_threads",
+      "path": "mj:model/humanoid/humanoid100.xml",
+      "args": [
+        "--nenginethread=2"
+      ],
+      "nstep": 1500,
+      "covers": "engine thread pool (island parallelism)",
+      "kind": "probe",
+      "worker": 6,
+      "group": "rigid"
+    },
+    {
+      "name": "boxpile",
+      "path": "mj:test/benchmark/testdata/boxpile.xml",
+      "args": [],
+      "nstep": 2000,
+      "covers": "contact-heavy, elliptic, sparse, no islands",
+      "kind": "workload",
+      "worker": 2,
+      "group": "rigid"
+    },
+    {
+      "name": "stonehenge",
+      "path": "repo:scenes/stonehenge.xml",
+      "args": [],
+      "nstep": 4250,
+      "covers": "a wrecking ball through 75 stones: impact, toppling and resting contact",
+      "kind": "workload",
+      "worker": 3,
+      "group": "rigid"
+    },
+    {
+      "name": "sharpa_baoding",
+      "path": "repo:scenes/sharpa_baoding.xml",
+      "args": [],
+      "nstep": 10000,
+      "runner": "policy",
+      "tags": [
+        "policy"
+      ],
+      "covers": "Sharpa hand circling two Baoding balls in its palm under a trained policy; fingertip contact",
+      "kind": "workload",
+      "worker": 7,
+      "group": "rigid"
+    },
+    {
+      "name": "ms_human_walk",
+      "path": "repo:scenes/ms_human_walk.xml",
+      "args": [],
+      "nstep": 3990,
+      "runner": "policy",
+      "tags": [
+        "policy"
+      ],
+      "covers": "MS-Human, 700 muscles, walking a mocap clip under a trained policy through a stretch reflex; muscle and tendon wrapping",
+      "kind": "workload",
+      "worker": 7,
+      "group": "rigid"
+    },
+    {
+      "name": "aloha_pot",
+      "path": "repo:scenes/aloha/pot.xml",
+      "ctrl": "repo:scenes/aloha/pot.ctrl",
+      "args": [],
+      "nstep": 2800,
+      "covers": "Two ALOHA arms, a pot and a carrot: one arm takes the lid off and holds it, the other lifts the carrot out; loose contacts, position targets",
+      "kind": "workload",
+      "worker": 3,
+      "group": "rigid"
+    },
+    {
+      "name": "flex_bunny_shell",
+      "path": "mj:model/flex/bunny_shell.xml",
+      "args": [],
+      "nstep": 600,
+      "covers": "a plate presses a soft bunny shell and lets go; 2D flex, discrete integrator",
+      "kind": "workload",
+      "worker": 6,
+      "group": "deformable",
+      "ctrl": "repo:scenes/flex/bunny_shell.ctrl"
+    },
+    {
+      "name": "flex_gripper",
+      "path": "mj:model/flex/gripper.xml",
+      "args": [],
+      "nstep": 700,
+      "covers": "soft pads close on a box and lift it; 3D flex contact, discrete integrator",
+      "kind": "workload",
+      "worker": 1,
+      "group": "deformable",
+      "ctrl": "repo:scenes/flex/gripper.ctrl"
+    },
+    {
+      "name": "flex_bag",
+      "path": "mj:model/flex/bag.xml",
+      "args": [],
+      "nstep": 700,
+      "covers": "a drawstring cinches a bin liner shut; two contact-coupled flexes, IPC contact",
+      "kind": "workload",
+      "worker": 0,
+      "group": "deformable",
+      "ctrl": "repo:scenes/flex/bag.ctrl"
+    },
+    {
+      "name": "go1_terrain",
+      "path": "repo:scenes/go1_walk.xml",
+      "args": [],
+      "nstep": 20000,
+      "covers": "quadruped trotting under a trained policy on a heightfield, elliptic cones",
+      "kind": "workload",
+      "worker": 0,
+      "group": "rigid",
+      "runner": "policy",
+      "tags": [
+        "policy"
+      ]
+    },
+    {
+      "name": "g1_pushrod",
+      "path": "repo:scenes/g1_walk.xml",
+      "args": [],
+      "nstep": 7980,
+      "covers": "humanoid tracking mocap; pushrod ankles closed by tendon equalities",
+      "kind": "workload",
+      "worker": 1,
+      "group": "rigid",
+      "runner": "policy",
+      "tags": [
+        "policy"
+      ]
+    },
+    {
+      "name": "humanoid_implicitfast",
+      "path": "mj:model/humanoid/humanoid.xml",
+      "args": [
+        "--integrator=ImplicitFast"
+      ],
+      "nstep": 20000,
+      "covers": "implicitfast integrator",
+      "kind": "probe",
+      "worker": 3,
+      "group": "rigid"
+    },
+    {
+      "name": "humanoid_rk4",
+      "path": "mj:model/humanoid/humanoid.xml",
+      "args": [
+        "--integrator=RK4"
+      ],
+      "nstep": 10000,
+      "covers": "RK4 integrator",
+      "kind": "probe",
+      "worker": 4,
+      "group": "rigid"
+    },
+    {
+      "name": "humanoid_cg",
+      "path": "mj:model/humanoid/humanoid.xml",
+      "args": [
+        "--solver=CG"
+      ],
+      "nstep": 20000,
+      "covers": "CG solver",
+      "kind": "probe",
+      "worker": 2,
+      "group": "rigid"
+    }
+  ]
+}
