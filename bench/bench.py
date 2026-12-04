@@ -88,7 +88,8 @@ def main():
   cfg, M = config(), machine()
   scenes = [s for s in cfg["scenes"] if not args.scenes or s["name"] in args.scenes.split(",")]
   pairs = args.pairs or cfg["pairs"]
-  if not (LIBS / cfg["reference"] / "testspeed").exists():
+  ref_of = lambda s: s.get("reference", cfg["reference"])  # noqa: E731  a scene the reference cannot load has its own
+  if any(not (LIBS / r / "testspeed").exists() for r in {ref_of(s) for s in scenes}):
     sys.exit("reference not built: run bench/prepare.sh")
 
   def built(sha, scene):
@@ -108,7 +109,7 @@ def main():
   # Before timing, never during.
   with ThreadPoolExecutor(16) as ex:
     meta = dict(zip(shas, ex.map(lambda s: (engine_hash(s), fingerprint(s, cfg["scenes"])), shas)))
-    exes = {(sha, s["name"]): built(sha, s) for sha in [cfg["reference"], *shas] for s in scenes}
+    exes = {(sha, s["name"]): built(sha, s) for s in scenes for sha in [ref_of(s), *shas]}
   settle()
   load = os.getloadavg()[0]
 
@@ -121,10 +122,12 @@ def main():
       res, err = {}, {}
       for s in ss:
         try:
-          exe, ref = exes[sha, s["name"]], exes[cfg["reference"], s["name"]]
+          exe, ref = exes[sha, s["name"]], exes[ref_of(s), s["name"]]
           if isinstance(exe, Exception) or isinstance(ref, Exception):
             raise RuntimeError(f"runner not built: {exe if isinstance(exe, Exception) else ref}")
           res[s["name"]] = run_scene(exe, ref, s, cpus(M, s), pairs, cfg["slow_run_s"], alone)
+          if res[s["name"]] and "reference" in s:
+            res[s["name"]]["reference"] = s["reference"]
         except Exception as e:  # noqa: BLE001  old commits cannot load newer scenes
           err[s["name"]] = str(e)
       return res, err

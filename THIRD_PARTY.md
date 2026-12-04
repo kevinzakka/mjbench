@@ -4,7 +4,7 @@ Apache-2.0 texts are [LICENSE](LICENSE) (the same text). BSD-3-Clause texts are 
 
 | What | Where | From | License |
 |---|---|---|---|
-| `testspeed`, and the stonehenge, boxpile, humanoid and flex models it times | `runner/`, `scenes/stonehenge.xml` | [MuJoCo](https://github.com/google-deepmind/mujoco) | Apache-2.0 |
+| `testspeed`, and the stonehenge, boxpile, humanoid and flex models it times | `runner/`, `scenes/stonehenge.xml`, `scenes/flex/` | [MuJoCo](https://github.com/google-deepmind/mujoco) | Apache-2.0 |
 | ALOHA 2 arms (their meshes are fetched, not shipped) | `scenes/aloha/*.xml` | [Menagerie](https://github.com/google-deepmind/mujoco_menagerie), [Trossen Robotics](https://www.trossenrobotics.com/) | BSD-3-Clause: `licenses/ALOHA-BSD-3-Clause.txt` |
 | The table and arms of `pot.xml` | `scenes/aloha/` | [MuJoCo Warp](https://github.com/google-deepmind/mujoco_warp) | Apache-2.0 |
 | MS-Human-700 body | `scenes/ms_human_walk.xml` | [LNS Group](https://github.com/LNSGroup/MS-Human-700), via Menagerie | Apache-2.0 |

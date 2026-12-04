@@ -23,4 +23,6 @@ fi
 git -C "$C/menagerie" cat-file -e "$rev^{commit}" 2>/dev/null || git -C "$C/menagerie" fetch -q origin
 git -C "$C/menagerie" checkout -q --detach "$rev"
 
-"$ROOT/bench/build_commit.sh" "$(cfg reference)"
+for ref in $(python3 -c "import json; c=json.load(open('$ROOT/config/scenes.json')); print(*{c['reference'], *(s['reference'] for s in c['scenes'] if 'reference' in s)})"); do
+  "$ROOT/bench/build_commit.sh" "$ref"
+done
