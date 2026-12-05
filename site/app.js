@@ -911,8 +911,9 @@ function wire() {
   $("q").addEventListener("input", (e) => { S.q = e.target.value; drawLedger(); });
   $("scene-alt").addEventListener("toggle", (e) => { if (e.target.open) drawSceneTable(); });
   addEventListener("hashchange", () => { readHash(); render(); });
-  new MutationObserver(drawScenes).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawScenes);
+  const retheme = () => { drawScenes(); drawScene(); };  // the clips and posters come in a light and a dark cut
+  new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", retheme);
   let raf = 0, lastW = innerWidth;
   addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { drawTimeline(); drawScene(); }); });
 }
