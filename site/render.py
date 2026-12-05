@@ -30,7 +30,8 @@ W, H = 960 * SS, 540 * SS
 AZIMUTH, ELEVATION, FOVY, MARGIN, SMOOTH = 135.0, -15.0, 40.0, 1.1, 0.5
 VIEW = {"sharpa_baoding": (200.0, -42.0),  # the balls are seen from above the palm
         "g1_pushrod": (65.0, -10.0),  # it turns half a circle: three-quarters from the front for most of it
-        "flex_knot": (90.0, -15.0)}  # the ropes run across the frame, not into it
+        "flex_knot": (90.0, -15.0),  # the ropes run across the frame, not into it
+        "flex_drape": (160.0, -15.0)}  # all three cloths in view as they slide off
 GRAVITY_UP = {"boxpile"}  # gravity is tilted in the model: the camera's up is against it, so the slide reads as a fall
 
 
