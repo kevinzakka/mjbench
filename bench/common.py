@@ -42,7 +42,18 @@ TRIES = 3
 
 def permanent(error):
   """A scene the commit's MuJoCo cannot load fails every time; any other error may be a one-off."""
-  return any(k in error for k in ("XML Error", "engine error"))
+  return any(k in error for k in ("XML Error", "engine error", "predates"))
+
+
+def predates(sha, scene):
+  """Whether the commit is older than the scene's `since`: the first engine that runs the workload as defined, where
+  an older one would load the model and run something else."""
+  if "since" not in scene:
+    return False
+  rc = subprocess.run(["git", "-C", str(SRC), "merge-base", "--is-ancestor", scene["since"], sha], capture_output=True).returncode
+  if rc > 1:
+    raise RuntimeError(f"cannot place {sha} against {scene['since']}")
+  return rc == 1
 
 
 def retry(record):
