@@ -61,7 +61,7 @@ const GLABEL = { rigid: ["Rigid scenes", "Rigid"], deformable: ["Deformable scen
 let A = 0, B = 0, I0 = 0, I1 = 0;
 let events = [];   
 let notable = [];  
-let FL = {}, CH = {}, GF = {};
+let FL = {}, END = {}, UNTIL = {}, CH = {}, GF = {};
 const SQ2 = Math.SQRT2;
 const NEUTRAL = new Set(["layout", "model", "unverified"]);
 const CLS = { code: "code", workload: "work changed", model: "model only", layout: "layout only", unverified: "unverified" };
@@ -70,13 +70,18 @@ const idxOf = (p) => p ? D.commits.findIndex((c) => c.sha.startsWith(p)) : -1;
 const step = (name, i) => { const u = SER[name].us; return i > 0 && u[i] && u[i - 1] ? Math.log(u[i - 1] / u[i]) : null; };
 const rel = (v, a, b) => v[a] > 0 && v[b] > 0 ? Math.log(v[a] / v[b]) : null; 
 const baseOf = (m) => m.first == null ? null : Math.max(A, m.first);
+// A scene retired at its `until` commit is listed while the window still covers some of its history, and keeps
+// its last level after its end, so the group mean neither jumps nor, step by step, reweights the others.
+const ended = (n, b) => UNTIL[n] != null && UNTIL[n] <= b;
+const gone = (n) => ended(n, A);
+const flAt = (n, b) => FL[n][b] != null ? FL[n][b] : UNTIL[n] != null && b > END[n] ? FL[n][END[n]] : null;
 // Layout luck is common-mode across scenes: se is the mean per-scene σ·√2, not reduced by √n.
 function gfit(key, a, b) {
-  const names = D.means[key].scenes.filter((n) => FL[n][a] != null && FL[n][b] != null);
+  const names = D.means[key].scenes.filter((n) => !gone(n) && flAt(n, a) != null && flAt(n, b) != null);
   if (!names.length) return null;
   let l = 0, se = 0;
-  for (const n of names) { l += FL[n][a] - FL[n][b]; se += sceneBy[n].null_sigma * SQ2; }
-  return { l: l / names.length, se: a === b ? 0 : se / names.length, n: names.length };
+  for (const n of names) { l += flAt(n, a) - flAt(n, b); se += sceneBy[n].null_sigma * SQ2; }
+  return { l: l / names.length, se: a === b ? 0 : se / names.length, n: names.length, ended: names.filter((n) => ended(n, b)).length };
 }
 const gnoise = (key) => (D.groups[key] && D.groups[key].null_step_sigma) || D.means[key].noise;
 const meanStep = (i) => { const g = i > 0 ? gfit(S.mean, i - 1, i) : null; return g ? g.l : null; };
@@ -90,7 +95,7 @@ function chain(key, b) {
   const g = gfit(key, a, b);
   if (!g) return { none: true, a, m };
   const raw = m.level[b] != null && m.level[a] != null ? m.level[b] - m.level[a] : null;
-  return { l: g.l, ci: 2 * g.se, noise: gnoise(key), n: g.n, a, late: a !== A, m, raw };
+  return { l: g.l, ci: 2 * g.se, noise: gnoise(key), n: g.n, ended: g.ended, a, late: a !== A, m, raw };
 }
 const chOf = (n, i) => CH[n] && CH[n].get(i);
 
@@ -105,6 +110,8 @@ function derive() {
     const s = SER[n], fl = new Array(N).fill(null);
     for (const seg of s.fit) for (let i = seg.from; i <= seg.to; i++) if (s.us[i]) fl[i] = Math.log(seg.us);
     FL[n] = fl;
+    END[n] = fl.findLastIndex((x) => x != null);
+    UNTIL[n] = sceneBy[n].until && idxOf(sceneBy[n].until) >= 0 ? idxOf(sceneBy[n].until) : null;  // not yet reached here
     CH[n] = new Map(s.changes.map((c) => [c.i, c]));
     s.flag = s.us.map((_, i) => { const c = CH[n].get(i); return c && c.clear && !NEUTRAL.has(c.class) ? (c.delta > 0 ? 1 : -1) : 0; });
     s.phys = s.us.map((_, i) => { const c = CH[n].get(i); return !!c && (c.class === "workload" || c.class === "model"); });
@@ -557,7 +564,7 @@ function drawTimeline() {
   for (const { key, label, names } of GROUPS) {
     if (!names.length || key === "probe") continue;
     rows.push({ hdr: label, y: ry }); ry += hdrH;
-    for (const n of names) { rows.push({ name: n, y: ry }); ry += rowH; }
+    for (const n of names) if (!ended(n, I0)) { rows.push({ name: n, y: ry }); ry += rowH; }
     ry += 6;
   }
   const heat = {
@@ -639,12 +646,12 @@ function drawSummary() {
   const cb = D.commits[B];
   const card = (grp, c) => {
     if (!c || c.none) return [tipTitle(grp.short), h("hr"), tipRow("speedup", "not measured at B")];
-    const per = grp.names.map((s) => { let a = A; while (a < B && FL[s][a] == null) a++; return { s, l: FL[s][a] != null && FL[s][B] != null ? FL[s][a] - FL[s][B] : null }; }).filter((x) => x.l != null).sort((x, y) => y.l - x.l);
+    const per = grp.names.map((s) => { let a = A; while (a < B && FL[s][a] == null) a++; return { s, l: FL[s][a] != null && flAt(s, B) != null ? FL[s][a] - flAt(s, B) : null }; }).filter((x) => x.l != null).sort((x, y) => y.l - x.l);
     // Only what the big number hides: its interval, the scenes it covers if not all (the rest have no data at its
     // start), and its spread over the scenes (two columns, best first).
-    const half = Math.ceil(per.length / 2);
+    const half = Math.ceil(per.length / 2), listed = grp.names.filter((n) => !gone(n)).length;
     return [
-      h("div", { class: "tt split" }, h("span", null, grp.short), h("span", { class: "q" }, `${fpm(c.ci)} · 95%${c.n < grp.names.length ? ` · ${c.n} of ${grp.names.length} scenes` : ""}`)), h("hr"),
+      h("div", { class: "tt split" }, h("span", null, grp.short), h("span", { class: "q" }, `${fpm(c.ci)} · 95%${c.n < listed ? ` · ${c.n} of ${listed} scenes` : ""}${c.ended ? ` · ${c.ended} ended` : ""}`)), h("hr"),
       h("div", { class: "cols" }, per.map((x, k) => h("div", { class: "tr nk", style: `grid-column:${k < half ? 1 : 2};grid-row:${(k % half) + 1}` },
         h("span", { class: "m" }, nm(x.s)), h("b", null, fx(x.l))))),
     ];
@@ -740,13 +747,19 @@ function barTip(n, a) {
   return out.concat(tipTable(["", "A", "B", ""], D.stages.map((st) => [SHORT[st.key] || st.label, `var(--st-${st.key})`,
     fus(sa[st.key]), fus(sb[st.key]), fp(Math.log(sa[st.key] / sb[st.key]), 0)])));
 }
+function endTip(n) {
+  const sc = sceneBy[n], c = D.commits[UNTIL[n]];
+  return [tipTitle(nm(n)), tipMeta(sc.ended), h("hr"),
+    tipRow("ended at", `${c.short} · ${c.date.slice(0, 10)}`),
+    sc.replaced_by ? tipRow("replaced by", nm(sc.replaced_by)) : null];
+}
 function drawScenes() {
   const k = D.rules.sigma_k;
   const rowOf = (n) => {
     const s = SER[n];
     let a = A;
     while (a < B && s.us[a] == null) a++;
-    const l = FL[n][a] != null && FL[n][B] != null ? FL[n][a] - FL[n][B] : null;
+    const l = FL[n][a] != null && flAt(n, B) != null ? FL[n][a] - flAt(n, B) : null;
     return { n, s, a, l, nz: k * sceneBy[n].null_sigma * SQ2 };
   };
   const names = { iters: "iterations", ncon: "contacts", nefc: "constraint rows" };
@@ -754,7 +767,7 @@ function drawScenes() {
   const base = (n) => MEDIA[n] && SER[MEDIA[n]] ? MEDIA[n] : n;
   for (const g of GROUPS) {
     if (g.key === "probe") continue;
-    const rows = g.names.map(rowOf).sort((x, y) => (y.l == null ? -9 : y.l) - (x.l == null ? -9 : x.l));
+    const rows = g.names.filter((n) => !gone(n)).map(rowOf).sort((x, y) => (y.l == null ? -9 : y.l) - (x.l == null ? -9 : x.l));
     const gm = g.key === "probe" ? null : chain(g.key, B);
     body.push(h("tr", { class: "grp" }, h("th", { scope: "rowgroup", colspan: 2 }, g.short, h("span", { class: "n" }, String(rows.length))),
       h("td", { class: "b" }), h("td", { class: "num" }, gm && !gm.none ? fx(gm.l) : ""), h("td")));
@@ -764,11 +777,12 @@ function drawScenes() {
       const tr = h("tr", { class: "pick" + (on ? " on" : ""), onclick: () => { setScene(on ? "" : r.n); }, onpointerenter: (ev) => play(ev.currentTarget, true), onpointerleave: (ev) => play(ev.currentTarget, false) },
         h("td", { class: "tcell" }, thumb(r.n)),
         h("th", { scope: "row" }, h("button", { class: "scn", "aria-expanded": String(on), title: sceneBy[r.n].covers }, nm(r.n))),
-        h("td", { class: "num b" }, fus(FL[r.n][B] == null ? null : Math.exp(FL[r.n][B])), h("span", { class: "unit" }, " µs")),
+        h("td", { class: "num b" }, ended(r.n, B) ? null : [fus(FL[r.n][B] == null ? null : Math.exp(FL[r.n][B])), h("span", { class: "unit" }, " µs")]),
         h("td", { class: "num" }, h("span", { class: "strong " + (sig ? (r.l > 0 ? "fast" : "slow") : "") }, fx(r.l)),
           sim.length ? h("span", { class: "sim", onpointermove: (ev) => showTip(ev, [tipTitle("Simulation changed"), tipMeta(nm(r.n)), h("hr"),
             tipTable(["", "A", "B"], sim.map((key) => [names[key], null, fnum(r.s[key][r.a]), fnum(r.s[key][B])]))]), onpointerleave: hideTip }, " ◆") : null),
-        h("td", { class: "bcell", onpointermove: (ev) => showTip(ev, barTip(r.n, r.a)), onpointerleave: hideTip }, bars(r.n, r.a)));
+        ended(r.n, B) ? h("td", { class: "bcell muted", onpointermove: (ev) => showTip(ev, endTip(r.n)), onpointerleave: hideTip }, `ended at ${sceneBy[r.n].until.slice(0, 9)}`)
+          : h("td", { class: "bcell", onpointermove: (ev) => showTip(ev, barTip(r.n, r.a)), onpointerleave: hideTip }, bars(r.n, r.a)));
       body.push(tr);
       if (on) body.push(h("tr", { class: "open" }, h("td", { colspan: 5, id: "detail-cell" })));
     }
@@ -957,7 +971,7 @@ async function fetchData(file) {
   return d;
 }
 async function loadMachine(m) {
-  D = await fetchData(m.file); sceneBy = {}; FL = {}; CH = {}; GF = {};
+  D = await fetchData(m.file); sceneBy = {}; FL = {}; END = {}; UNTIL = {}; CH = {}; GF = {};
   S.machine = m.id; derive(); drawStatic(); render();
 }
 function slideBar() {

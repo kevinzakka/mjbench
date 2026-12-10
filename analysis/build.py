@@ -322,7 +322,8 @@ def main():
     scene_meta.append({"name": name, "kind": s["kind"], "covers": s["covers"], "args": s["args"],
                        "path": s["path"], "nstep": s["nstep"], "nv": first["nv"], "group": s["group"], "tags": s.get("tags", []),
                        "cpus": first["cpus"], "threaded": any(a.startswith("--nenginethread") for a in s["args"]),
-                       "noise": sig(step_noise(steps(us), rep_step), 3)})
+                       "noise": sig(step_noise(steps(us), rep_step), 3),
+                       **{k: s[k] for k in ("until", "ended", "replaced_by") if k in s}})
 
   groups_def = [(g, [s["name"] for s in scenes if s["kind"] == "workload" and s["group"] == g]) for g in ("rigid", "deformable")]
   groups_def.append(("probe", [s["name"] for s in scenes if s["kind"] != "workload"]))

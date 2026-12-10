@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import DATA, LIBS, config, machine, library, pin, predates, resolve, retry, runner, scene_args, write_json, TRIES  # noqa: E402
+from common import DATA, LIBS, config, machine, library, pin, predates, resolve, retired, retry, runner, scene_args, write_json, TRIES  # noqa: E402
 from engine_hash import engine_hash  # noqa: E402
 from fingerprint import fingerprint  # noqa: E402
 
@@ -124,6 +124,8 @@ def main():
         try:
           if predates(sha, s):
             raise RuntimeError(f"predates {s['since']}, which the scene needs")
+          if retired(sha, s):
+            raise RuntimeError(f"retired at {s['until']}, which no longer runs it")
           exe, ref = exes[sha, s["name"]], exes[ref_of(s), s["name"]]
           if isinstance(exe, Exception) or isinstance(ref, Exception):
             raise RuntimeError(f"runner not built: {exe if isinstance(exe, Exception) else ref}")

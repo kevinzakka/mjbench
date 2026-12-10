@@ -4,12 +4,13 @@
 flex_scripts.py   writes scenes/flex/NAME.ctrl, one row per step (testspeed --ctrl)
 
 gripper: the pads close on the box, then the hand lifts it.  bunny_shell: the plate presses the soft bunny and lets
-go.  bag: the pull beads rise and the drawstring cinches the bag shut.  knot: both knots are pulled tight.  osfp: the
+go; bunny_cage: a ball dents the middle of its back, holds, and lifts off.  bag: the pull beads rise and the drawstring cinches the bag shut.  knot: both knots are pulled tight.  osfp: the
 transceiver latches, holds a 40 N tug (rated 130 N), and slides out once its pull tab is drawn; its servo is a
 spring (4000 N/m), so a target past the seat pushes with a force. Ramps are smoothstep.
 
-The first three are MuJoCo's own files at the pinned scenes_rev; the last two are copies, in scenes/flex/, from
-MuJoCo f94a70881 (model/flex), which the pinned revision predates.
+gripper, bunny_shell and bag are MuJoCo's own files at the pinned scenes_rev; knot and osfp are copies, in
+scenes/flex/, from MuJoCo f94a70881 (model/flex), which the pinned revision predates; bunny_cage is reworked from
+MuJoCo's bunny_shell as of ebe34840e (see its file).
 """
 
 import xml.etree.ElementTree as ET
@@ -37,6 +38,7 @@ def path(t, *legs):
 SCRIPTS = {  # name: (directory, seconds, controls at time t in actuator order)
   "gripper": (PINNED, 1.4, lambda t: [0.4 * ramp(t, 0.35, 0.9), ramp(t, 0.0, 0.3)]),
   "bunny_shell": (PINNED, 1.2, lambda t: [0.3 * ramp(t, 0.0, 0.5) - 0.3 * ramp(t, 0.7, 1.0)]),
+  "bunny_cage": (COPIED, 1.2, lambda t: [path(t, (0.1, 0.55, 0.09), (0.8, 1.0, 0.0))]),
   "bag": (PINNED, 1.4, lambda t: [0.52 * ramp(t, 0.0, 0.8)]),
   "knot": (COPIED, 3.4, lambda t: [0.36 * ramp(t, 0.2, 2.8), 0.26 * ramp(t, 0.2, 2.8)]),
   "osfp": (COPIED, 5.6, lambda t: [path(t, (0.3, 1.8, 0.070), (2.3, 2.6, 0.054), (3.6, 5.2, -0.01)),

@@ -129,6 +129,10 @@ class Parts(unittest.TestCase):
     s = {"a": {"us": [10.0, 10.0, 10.0, 10.0], "se": [0.01] * 4}, "b": {"us": [None, None, 90.0, 90.0], "se": [None, None, 0.01, 0.01]}}
     self.assertEqual(B.chain_mean(["a", "b"], s, 4)["level"], [0.0] * 4)
 
+  def test_leaving_scene_does_not_move_the_mean(self):
+    s = {"a": {"us": [10.0, 10.0, 10.0, 10.0], "se": [0.01] * 4}, "b": {"us": [90.0, 90.0, None, None], "se": [0.01, 0.01, None, None]}}
+    self.assertEqual(B.chain_mean(["a", "b"], s, 4)["level"], [0.0] * 4)
+
 
 if __name__ == "__main__":
   unittest.main()
