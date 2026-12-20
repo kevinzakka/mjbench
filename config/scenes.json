@@ -131,20 +131,6 @@
       "group": "rigid"
     },
     {
-      "name": "flex_bunny_shell",
-      "path": "mj:model/flex/bunny_shell.xml",
-      "args": [],
-      "nstep": 600,
-      "covers": "a plate presses a soft bunny shell and lets go; 2D flex, discrete integrator",
-      "kind": "workload",
-      "worker": 6,
-      "group": "deformable",
-      "ctrl": "repo:scenes/flex/bunny_shell.ctrl",
-      "until": "ebe34840e",
-      "ended": "MuJoCo no longer loads its shell's strain equality",
-      "replaced_by": "flex_bunny_cage"
-    },
-    {
       "name": "flex_gripper",
       "path": "mj:model/flex/gripper.xml",
       "args": [],
@@ -164,7 +150,11 @@
       "kind": "workload",
       "worker": 0,
       "group": "deformable",
-      "ctrl": "repo:scenes/flex/bag.ctrl"
+      "ctrl": "repo:scenes/flex/bag.ctrl",
+      "respelled": {
+        "from": "8dbcdbb83",
+        "path": "repo:scenes/flex/bag_perflex.xml"
+      }
     },
     {
       "name": "go1_terrain",
@@ -241,7 +231,11 @@
       "group": "deformable",
       "ctrl": "repo:scenes/flex/knot.ctrl",
       "reference": "f94a70881",
-      "since": "2348b17fe"
+      "since": "2348b17fe",
+      "respelled": {
+        "from": "8dbcdbb83",
+        "path": "repo:scenes/flex/knot_perflex.xml"
+      }
     },
     {
       "name": "flex_osfp_connector",
@@ -254,19 +248,22 @@
       "group": "deformable",
       "ctrl": "repo:scenes/flex/osfp.ctrl",
       "reference": "f94a70881",
-      "since": "48eb56408"
+      "since": "48eb56408",
+      "respelled": {
+        "from": "8dbcdbb83",
+        "path": "repo:scenes/flex/osfp_perflex.xml"
+      }
     },
     {
-      "name": "flex_drape",
-      "path": "repo:scenes/flex/drape.xml",
+      "name": "flex_cloth",
+      "path": "repo:scenes/flex/cloth.xml",
       "args": [],
-      "nstep": 1000,
-      "covers": "three cloths land one after another on a sphere, slide off one side and pile on the floor; 2D flex self and cloth-cloth contact, passive contact with friction",
+      "nstep": 700,
+      "covers": "three cloths land one after another on a sphere and one slides off onto the floor; 2D flex self and cloth-cloth contact, discrete integrator",
       "kind": "workload",
       "worker": 6,
       "group": "deformable",
-      "reference": "f94a70881",
-      "since": "15c2f1183"
+      "since": "5660353ec"
     },
     {
       "name": "flex_bunny_cage",

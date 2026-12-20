@@ -8,14 +8,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import LIBS, build_runner, config, machine, pin, resolve, runner, scene_args, write_json  # noqa: E402
+from common import LIBS, build_runner, config, machine, model, pin, runner, scene_args, write_json  # noqa: E402
 
 CAP = 2000
 
 
 def run(sha, scene, cpus):
   exe = build_runner(sha, "fingerprint") if scene.get("runner", "testspeed") == "testspeed" else runner(sha, scene)
-  cmd = [*pin(cpus), str(exe), str(resolve(scene["path"])), f"--nstep={min(scene['nstep'], CAP)}",
+  cmd = [*pin(cpus), str(exe), str(model(exe, scene)), f"--nstep={min(scene['nstep'], CAP)}",
          "--format=json", *scene_args(scene)]
   out = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
   if out.returncode != 0 or "{" not in out.stdout:

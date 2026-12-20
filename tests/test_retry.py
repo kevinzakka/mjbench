@@ -52,6 +52,13 @@ class Retry(unittest.TestCase):
       self.assertFalse(select_commits.missing("newer", {"scenes": {}, "errors": {"s": "x"}}, scenes))
       self.assertFalse(select_commits.missing("newer", {"scenes": {}, "errors": {}}, [{"name": "s"}]))
 
+  def test_a_respelled_scene_per_commit(self):
+    s = {"path": "repo:old.xml", "respelled": {"from": "first", "path": "repo:new.xml"}}
+    with mock.patch.object(common, "reaches", lambda sha, first: sha == "newer"):
+      self.assertEqual(common.model("libs/newer/testspeed", s).name, "new.xml")
+      self.assertEqual(common.model("libs/older/testspeed", s).name, "old.xml")
+      self.assertEqual(common.model("libs/newer/testspeed", {"path": "repo:old.xml"}).name, "old.xml")
+
 
 if __name__ == "__main__":
   unittest.main()

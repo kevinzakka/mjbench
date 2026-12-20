@@ -14,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bench import cpus, run_scene  # noqa: E402
-from common import config, machine, pin, resolve, runner, scene_args  # noqa: E402
+from common import config, machine, model, pin, runner, scene_args  # noqa: E402
 
 
 def ci(ratios, n=4000):
@@ -28,7 +28,7 @@ def ci(ratios, n=4000):
 
 def instructions(exe, scene, cpus):
   cmd = ["perf", "stat", "-x,", "-e", "instructions:u", *pin(cpus), str(exe),
-         str(resolve(scene["path"])), f"--nstep={scene['nstep']}", "--format=json", *scene_args(scene)]
+         str(model(exe, scene)), f"--nstep={scene['nstep']}", "--format=json", *scene_args(scene)]
   if not shutil.which("perf"):
     return None
   out = subprocess.run(cmd, capture_output=True, text=True)

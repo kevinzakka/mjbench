@@ -1,3 +1,4 @@
+import functools
 import hashlib
 import json
 import os
@@ -32,6 +33,12 @@ def resolve(path):
   return {"mj": SCENES, "menagerie": MENAGERIE, "repo": ROOT}[kind] / rel
 
 
+def model(exe, scene):
+  """The scene's file for the commit that built exe: from `respelled.from` on, the same workload in newer MJCF."""
+  new = scene.get("respelled")
+  return resolve(new["path"] if new and reaches(Path(exe).parent.name, new["from"]) else scene["path"])
+
+
 def scene_args(scene):
   """A scene's runner arguments; a recorded control sequence (config "ctrl") is passed as --ctrl."""
   return [*scene["args"], *([f"--ctrl={resolve(scene['ctrl'])}"] if scene.get("ctrl") else [])]
@@ -45,25 +52,24 @@ def permanent(error):
   return any(k in error for k in ("XML Error", "engine error", "predates", "retired"))
 
 
+@functools.lru_cache(None)
+def reaches(sha, first):
+  """Whether the commit is `first` or comes after it."""
+  rc = subprocess.run(["git", "-C", str(SRC), "merge-base", "--is-ancestor", first, sha], capture_output=True).returncode
+  if rc > 1:
+    raise RuntimeError(f"cannot place {sha} against {first}")
+  return rc == 0
+
+
 def predates(sha, scene):
   """Whether the commit is older than the scene's `since`: the first engine that runs the workload as defined, where
   an older one would load the model and run something else."""
-  if "since" not in scene:
-    return False
-  rc = subprocess.run(["git", "-C", str(SRC), "merge-base", "--is-ancestor", scene["since"], sha], capture_output=True).returncode
-  if rc > 1:
-    raise RuntimeError(f"cannot place {sha} against {scene['since']}")
-  return rc == 1
+  return "since" in scene and not reaches(sha, scene["since"])
 
 
 def retired(sha, scene):
   """Whether the commit is at or after the scene's `until`: the first engine that no longer runs it."""
-  if "until" not in scene:
-    return False
-  rc = subprocess.run(["git", "-C", str(SRC), "merge-base", "--is-ancestor", scene["until"], sha], capture_output=True).returncode
-  if rc > 1:
-    raise RuntimeError(f"cannot place {sha} against {scene['until']}")
-  return rc == 0
+  return "until" in scene and reaches(sha, scene["until"])
 
 
 def retry(record):

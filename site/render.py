@@ -31,7 +31,7 @@ AZIMUTH, ELEVATION, FOVY, MARGIN, SMOOTH = 135.0, -15.0, 40.0, 1.1, 0.5
 VIEW = {"sharpa_baoding": (200.0, -42.0),  # the balls are seen from above the palm
         "g1_pushrod": (65.0, -10.0),  # it turns half a circle: three-quarters from the front for most of it
         "flex_knot": (90.0, -15.0),  # the ropes run across the frame, not into it
-        "flex_drape": (160.0, -15.0),  # all three cloths in view as they slide off
+        "flex_cloth": (160.0, -15.0),  # all three cloths in view as they land
         "flex_bunny_cage": (90.0, -10.0)}  # in profile, so the dent in the back shows
 GRAVITY_UP = {"boxpile"}  # gravity is tilted in the model: the camera's up is against it, so the slide reads as a fall
 
@@ -97,9 +97,14 @@ class Replay:
     self.step += 1
 
 
+def newest(scene):
+  """The scene's file in the MJCF that current MuJoCo reads."""
+  return resolve(scene.get("respelled", scene)["path"])
+
+
 def rollout(scene):
   """The run, as qpos per frame, with the model to draw it on."""
-  path = resolve(scene["path"])
+  path = newest(scene)
   m = mujoco.MjModel.from_xml_path(str(path))
   options(m, scene["args"])
   d = mujoco.MjData(m)
@@ -139,7 +144,7 @@ def rollout(scene):
 def visual_twin(scene, m):
   """The model to draw, with the studio light added: for a policy scene its meshed twin (scenes/policy_scene.py,
   MJBENCH_VISUALS), whose state layout is the benchmark scene's; otherwise the scene itself."""
-  path = Path(resolve(scene["path"]))
+  path = newest(scene)
   named, twin = ROOT / ".cache" / "visual" / f"{scene['name']}.xml", ROOT / ".cache" / "visual" / path.name
   src = named if named.exists() else twin if scene.get("runner") == "policy" and twin.exists() else path
   spec = mujoco.MjSpec.from_file(str(src))

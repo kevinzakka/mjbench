@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import DATA, LIBS, config, machine, library, pin, predates, resolve, retired, retry, runner, scene_args, write_json, TRIES  # noqa: E402
+from common import DATA, LIBS, config, machine, library, model, pin, predates, retired, retry, runner, scene_args, write_json, TRIES  # noqa: E402
 from engine_hash import engine_hash  # noqa: E402
 from fingerprint import fingerprint  # noqa: E402
 
@@ -21,7 +21,7 @@ MAX_OTHERS = 0.5  # cores busy with something else, while timing (0.05 when quie
 
 
 def run_once(exe, scene, cpus):
-  cmd = [*pin(cpus), str(exe), str(resolve(scene["path"])), f"--nstep={scene['nstep']}",
+  cmd = [*pin(cpus), str(exe), str(model(exe, scene)), f"--nstep={scene['nstep']}",
          "--format=json", *scene_args(scene)]
   with tempfile.TemporaryDirectory() as cwd:  # where MuJoCo logs its warnings: a full buffer, a diverged state
     out = subprocess.run(cmd, capture_output=True, text=True, timeout=900, cwd=cwd)

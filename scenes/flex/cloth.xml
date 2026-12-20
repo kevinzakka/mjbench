@@ -13,35 +13,36 @@
      limitations under the License.
 -->
 
-<mujoco model="Drape">
+<mujoco model="Cloth">
   <include file="scene.xml"/>
 
-  <!-- MuJoCo's model/flex/drape.xml (632aca226), with finer cloths dropped one after another and
-       off-centre: each lands on the sphere, slides off one side and piles on the floor, so
-       cloth-sphere, cloth-floor, cloth-cloth and self contact all happen while the run is timed.
-       All contacts are passive, with stiffness carried implicitly by the effective metric. -->
-  <option timestep="0.002" solver="Newton" tolerance="1e-6" integrator="discrete"/>
+  <!-- MuJoCo's model/flex/drape.xml as of 676e46d2e, which dropped passive flex contact: three cloths,
+       here coarser, dropped one after another and off-centre. Each lands on the sphere; one slides off
+       and crumples on the floor, so cloth-sphere, cloth-floor, cloth-cloth and self contact all happen
+       while the run is timed. The run stops as the cloths come to rest: past that, the solver's
+       iterations jump by a quarter under 1e-10 perturbations of the start. -->
+  <option timestep="0.002" solver="CG" tolerance="1e-6" integrator="discrete"/>
 
   <size memory="100M"/>
 
   <worldbody>
     <geom name="ball" type="sphere" size=".3" pos="0 0 .3" rgba=".45 .45 .5 1"/>
 
-    <flexcomp type="grid" count="15 15 1" spacing=".04714 .04714 .04714" pos=".22 0 .64"
+    <flexcomp type="grid" count="11 11 1" spacing="0.06600 0.06600 0.06600" pos=".22 0 .64"
               radius=".004" mass=".25" name="cloth1" dim="2" rgba=".85 .35 .25 1">
-      <contact selfcollide="auto" passive="true" solref="0.01 1" solimp=".95 .99 .0001"/>
+      <contact selfcollide="auto" solref="0.01 1" solimp=".95 .99 .0001"/>
       <elasticity young="4347.90996" poisson="0.4" thickness="1.34164079e-3" elastic2d="both" damping="1e-2"/>
     </flexcomp>
 
-    <flexcomp type="grid" count="15 15 1" spacing=".04714 .04714 .04714" pos="-.12 .2 .8" euler="0 0 30"
+    <flexcomp type="grid" count="11 11 1" spacing="0.06600 0.06600 0.06600" pos="-.12 .2 .8" euler="0 0 30"
               radius=".004" mass=".25" name="cloth2" dim="2" rgba=".25 .55 .8 1">
-      <contact selfcollide="auto" passive="true" solref="0.01 1" solimp=".95 .99 .0001"/>
+      <contact selfcollide="auto" solref="0.01 1" solimp=".95 .99 .0001"/>
       <elasticity young="4347.90996" poisson="0.4" thickness="1.34164079e-3" elastic2d="both" damping="1e-2"/>
     </flexcomp>
 
-    <flexcomp type="grid" count="15 15 1" spacing=".04714 .04714 .04714" pos="-.1 -.22 .98" euler="0 0 60"
+    <flexcomp type="grid" count="11 11 1" spacing="0.06600 0.06600 0.06600" pos="-.1 -.22 .98" euler="0 0 60"
               radius=".004" mass=".25" name="cloth3" dim="2" rgba=".95 .8 .3 1">
-      <contact selfcollide="auto" passive="true" solref="0.01 1" solimp=".95 .99 .0001"/>
+      <contact selfcollide="auto" solref="0.01 1" solimp=".95 .99 .0001"/>
       <elasticity young="4347.90996" poisson="0.4" thickness="1.34164079e-3" elastic2d="both" damping="1e-2"/>
     </flexcomp>
   </worldbody>
