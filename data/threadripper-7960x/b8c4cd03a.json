@@ -1,0 +1,1045 @@
+{
+ "commit": {
+  "sha": "b8c4cd03a222068998176c8509c58c670610e5e3",
+  "short": "b8c4cd03a",
+  "date": "2026-12-21T07:06:16-08:00",
+  "author": "Tom Erez",
+  "subject": "Fix IPC `effCholCoversMetric` and defer softening `ipc_solveSmooth`.",
+  "position": 6602
+ },
+ "machine": "threadripper-7960x",
+ "reference": "4a8ca04c2",
+ "scenes_rev": "4a8ca04c2",
+ "menagerie_rev": "79a68d4",
+ "pairs": 5,
+ "library": "6bf663cba7a64f181f6ffae5a16a4f66c4a8d0cc71d44c537d0573c3922580b7",
+ "engine_hash": "afe7a0569008b827b4167114007192da40993c0245e1660f91153c709546d446",
+ "fingerprint": {
+  "humanoid": "35a513ab80d9df99",
+  "humanoid_elliptic": "bff411e9bb58a46a",
+  "humanoid_pgs": "830a84d56c602045",
+  "humanoid100": "be66a2156dddde69",
+  "humanoid100_threads": "be66a2156dddde69",
+  "boxpile": "105ca85c0ae1befd",
+  "stonehenge": "983f6f3e066fa868",
+  "sharpa_baoding": "d6d61258a4c32357",
+  "ms_human_walk": "7095dce0045c0047",
+  "aloha_pot": "025474e20b0286cc",
+  "flex_gripper": "32839a3cf62775f5",
+  "flex_bag": "e6c6d2599e547e81",
+  "go1_terrain": "cc6d8124cdbb7260",
+  "g1_pushrod": "501db0c542d6f669",
+  "humanoid_implicitfast": "35a513ab80d9df99",
+  "humanoid_rk4": "7ec3dfb27583604f",
+  "humanoid_cg": "97543574dfe82d02",
+  "flex_knot": "3f455e0f4418b2a4",
+  "flex_osfp_connector": "72c781376cd8218e",
+  "flex_cloth": "f8c0be885dd5a464",
+  "flex_bunny_cage": "60195937a08fc0ba"
+ },
+ "load_before": 1.90625,
+ "other_cores": 0.01,
+ "timestamp": "2026-12-21T23:43:23-0800",
+ "scenes": {
+  "aloha_pot": {
+   "us_per_step": 27.3611,
+   "us_per_step_all": [
+    27.385,
+    27.3611,
+    27.5437,
+    27.3552,
+    26.3034
+   ],
+   "ref_us_per_step_all": [
+    47.2392,
+    47.8892,
+    48.2071,
+    47.9476,
+    46.7189
+   ],
+   "ratio": 0.571341763905014,
+   "ratio_all": [
+    0.5797092245423293,
+    0.571341763905014,
+    0.5713618948246213,
+    0.570522820745981,
+    0.5630141120617138
+   ],
+   "iters_per_step": 1.40464,
+   "ncon": 11.1982,
+   "nefc": 42.0357,
+   "nv": 34,
+   "timers": {
+    "step": 27.3178,
+    "forward": 26.5115,
+    "inverse": 0,
+    "position": 18.5461,
+    "velocity": 1.37879,
+    "actuation": 0.251165,
+    "constraint": 6.14398,
+    "advance": 0.664314,
+    "pos_kinematics": 2.10749,
+    "pos_inertia": 0.770476,
+    "pos_collision": 13.532,
+    "pos_make": 1.88713,
+    "pos_project": 0.0239011,
+    "col_broadphase": 1.7932,
+    "col_narrowphase": 11.6528,
+    "other": 0.333546
+   },
+   "cpus": "10"
+  },
+  "boxpile": {
+   "us_per_step": 106.35,
+   "us_per_step_all": [
+    106.447,
+    106.35,
+    105.985,
+    106.664,
+    105.751
+   ],
+   "ref_us_per_step_all": [
+    155.052,
+    154.506,
+    153.547,
+    153.924,
+    154.808
+   ],
+   "ratio": 0.6883227835812201,
+   "ratio_all": [
+    0.6865245208059232,
+    0.6883227835812201,
+    0.6902446807817801,
+    0.6929653595280788,
+    0.6831106919539043
+   ],
+   "iters_per_step": 4.639,
+   "ncon": 90.971,
+   "nefc": 284.113,
+   "nv": 174,
+   "timers": {
+    "step": 106.309,
+    "forward": 105.114,
+    "inverse": 0,
+    "position": 22.4954,
+    "velocity": 3.65107,
+    "actuation": 0.0664365,
+    "constraint": 78.7069,
+    "advance": 0.757325,
+    "pos_kinematics": 1.34895,
+    "pos_inertia": 0.364091,
+    "pos_collision": 13.8705,
+    "pos_make": 6.6598,
+    "pos_project": 0.0239095,
+    "col_broadphase": 1.85915,
+    "col_narrowphase": 11.9277,
+    "other": 0.632219
+   },
+   "cpus": "6"
+  },
+  "flex_bag": {
+   "us_per_step": 18475.9,
+   "us_per_step_all": [
+    18475.9
+   ],
+   "ref_us_per_step_all": [
+    21586.2
+   ],
+   "ratio": 0.8559125737739852,
+   "ratio_all": [
+    0.8559125737739852
+   ],
+   "iters_per_step": 3.11071,
+   "ncon": 72.2671,
+   "nefc": 699.197,
+   "nv": 2049,
+   "timers": {
+    "step": 18475.7,
+    "forward": 2197.13,
+    "inverse": 0,
+    "position": 4571.03,
+    "velocity": 176.973,
+    "actuation": 22.4544,
+    "constraint": 13455.4,
+    "advance": 243.932,
+    "pos_kinematics": 90.8669,
+    "pos_inertia": 822.329,
+    "pos_collision": 3625.06,
+    "pos_make": 32.4813,
+    "pos_project": 0.05002,
+    "col_broadphase": 2913.52,
+    "col_narrowphase": 711.456,
+    "other": 5.89889
+   },
+   "cpus": "2"
+  },
+  "flex_bunny_cage": {
+   "us_per_step": 247.602,
+   "us_per_step_all": [
+    248.911,
+    246.211,
+    248.343,
+    247.602,
+    247.515
+   ],
+   "ref_us_per_step_all": [
+    328.758,
+    325.652,
+    321.825,
+    327.062,
+    323.534
+   ],
+   "ratio": 0.7571253018937942,
+   "ratio_all": [
+    0.7571253018937942,
+    0.7560555439548967,
+    0.7716709391750175,
+    0.7570491221847845,
+    0.7650355140418008
+   ],
+   "iters_per_step": 21.0133,
+   "ncon": 50.8967,
+   "nefc": 203.587,
+   "nv": 169,
+   "timers": {
+    "step": 248.858,
+    "forward": 248.191,
+    "inverse": 0,
+    "position": 134.767,
+    "velocity": 18.1606,
+    "actuation": 1.83751,
+    "constraint": 93.2359,
+    "advance": 0.263687,
+    "pos_kinematics": 33.1117,
+    "pos_inertia": 73.7429,
+    "pos_collision": 16.6138,
+    "pos_make": 11.0556,
+    "pos_project": 0.02265,
+    "col_broadphase": 4.99814,
+    "col_narrowphase": 11.5364,
+    "other": 0.593405
+   },
+   "cpus": "16",
+   "reference": "ebe34840e"
+  },
+  "flex_cloth": {
+   "us_per_step": 2288.83,
+   "us_per_step_all": [
+    2387.13,
+    2290.77,
+    2288.83,
+    2255.08,
+    2252.39
+   ],
+   "ref_us_per_step_all": [
+    4893.69,
+    4859.56,
+    4648.02,
+    4619.36,
+    4636.08
+   ],
+   "ratio": 0.48779755154086185,
+   "ratio_all": [
+    0.48779755154086185,
+    0.4713945295458848,
+    0.49243118575221273,
+    0.4881801808042673,
+    0.48583932977860605
+   ],
+   "iters_per_step": 52.8783,
+   "ncon": 200.391,
+   "nefc": 801.566,
+   "nv": 1089,
+   "timers": {
+    "step": 2387.07,
+    "forward": 2383.33,
+    "inverse": 0,
+    "position": 895.382,
+    "velocity": 95.417,
+    "actuation": 9.63243,
+    "constraint": 1382.62,
+    "advance": 1.55987,
+    "pos_kinematics": 50.4549,
+    "pos_inertia": 369.5,
+    "pos_collision": 428.56,
+    "pos_make": 46.6058,
+    "pos_project": 0.0253529,
+    "col_broadphase": 2.57853,
+    "col_narrowphase": 425.897,
+    "other": 2.4649
+   },
+   "cpus": "18"
+  },
+  "flex_gripper": {
+   "us_per_step": 1789.33,
+   "us_per_step_all": [
+    1774.71,
+    1791.07,
+    1787.44,
+    1789.88,
+    1789.33
+   ],
+   "ref_us_per_step_all": [
+    2986.84,
+    2976.08,
+    2965.42,
+    2962.46,
+    2842.87
+   ],
+   "ratio": 0.6027611603078148,
+   "ratio_all": [
+    0.5941764540450777,
+    0.6018218596274294,
+    0.6027611603078148,
+    0.604187060753563,
+    0.6294097162374642
+   ],
+   "iters_per_step": 1.45571,
+   "ncon": 188.55,
+   "nefc": 2598.75,
+   "nv": 1047,
+   "timers": {
+    "step": 1787.37,
+    "forward": 1783.66,
+    "inverse": 0,
+    "position": 509.501,
+    "velocity": 40.6082,
+    "actuation": 7.41893,
+    "constraint": 1225.82,
+    "advance": 1.58829,
+    "pos_kinematics": 115.394,
+    "pos_inertia": 22.0315,
+    "pos_collision": 193.548,
+    "pos_make": 178.275,
+    "pos_project": 0.02561,
+    "col_broadphase": 2.98905,
+    "col_narrowphase": 190.465,
+    "other": 2.43351
+   },
+   "cpus": "3"
+  },
+  "flex_knot": {
+   "us_per_step": 668.102,
+   "us_per_step_all": [
+    671.377,
+    671.282,
+    662.476,
+    668.102,
+    656.179
+   ],
+   "ref_us_per_step_all": [
+    977.869,
+    972.701,
+    978.367,
+    969.907,
+    935.707
+   ],
+   "ratio": 0.6888309910125403,
+   "ratio_all": [
+    0.6865715141803247,
+    0.6901216303879609,
+    0.6771242284337063,
+    0.6888309910125403,
+    0.7012654602348812
+   ],
+   "iters_per_step": 0.682059,
+   "ncon": 0,
+   "nefc": 191,
+   "nv": 697,
+   "timers": {
+    "step": 668.04,
+    "forward": 269.489,
+    "inverse": 0,
+    "position": 176.077,
+    "velocity": 101.733,
+    "actuation": 6.41138,
+    "constraint": 335.074,
+    "advance": 46.367,
+    "pos_kinematics": 22.5522,
+    "pos_inertia": 83.4802,
+    "pos_collision": 58.5843,
+    "pos_make": 11.2001,
+    "pos_project": 0.0278941,
+    "col_broadphase": 48.1556,
+    "col_narrowphase": 10.3453,
+    "other": 2.37727
+   },
+   "cpus": "16",
+   "reference": "f94a70881"
+  },
+  "flex_osfp_connector": {
+   "us_per_step": 644.158,
+   "us_per_step_all": [
+    687.738,
+    646.104,
+    644.158,
+    642.281,
+    644.128
+   ],
+   "ref_us_per_step_all": [
+    1425.54,
+    1378.08,
+    1363.26,
+    1358.76,
+    1358.71
+   ],
+   "ratio": 0.47269642909711795,
+   "ratio_all": [
+    0.48244033839808076,
+    0.468843608498781,
+    0.4725129469066796,
+    0.47269642909711795,
+    0.47407320178698914
+   ],
+   "iters_per_step": 1.0775,
+   "ncon": 0,
+   "nefc": 0.16,
+   "nv": 100,
+   "timers": {
+    "step": 642.224,
+    "forward": 38.0294,
+    "inverse": 0,
+    "position": 473.639,
+    "velocity": 6.93613,
+    "actuation": 1.09133,
+    "constraint": 130.116,
+    "advance": 29.8109,
+    "pos_kinematics": 7.30719,
+    "pos_inertia": 6.99534,
+    "pos_collision": 458.632,
+    "pos_make": 0.47278,
+    "pos_project": 0.0230511,
+    "col_broadphase": 312.143,
+    "col_narrowphase": 146.412,
+    "other": 0.630275
+   },
+   "cpus": "13",
+   "reference": "f94a70881"
+  },
+  "g1_pushrod": {
+   "us_per_step": 22.402,
+   "us_per_step_all": [
+    22.5344,
+    22.402,
+    22.2596,
+    22.7183,
+    22.3926
+   ],
+   "ref_us_per_step_all": [
+    34.4999,
+    33.3254,
+    34.4917,
+    33.4741,
+    33.113
+   ],
+   "ratio": 0.672219988357229,
+   "ratio_all": [
+    0.6531729077475588,
+    0.672219988357229,
+    0.6453610578776923,
+    0.6786829220203082,
+    0.6762479992752092
+   ],
+   "iters_per_step": 2.19348,
+   "ncon": 6.38972,
+   "nefc": 29.5589,
+   "nv": 39,
+   "timers": {
+    "step": 22.357,
+    "forward": 20.4108,
+    "inverse": 0,
+    "position": 7.56578,
+    "velocity": 1.66233,
+    "actuation": 0.438001,
+    "constraint": 10.0965,
+    "advance": 1.80903,
+    "pos_kinematics": 2.29118,
+    "pos_inertia": 1.3403,
+    "pos_collision": 2.48935,
+    "pos_make": 1.21681,
+    "pos_project": 0.0222407,
+    "col_broadphase": 1.0707,
+    "col_narrowphase": 1.3425,
+    "other": 0.785281
+   },
+   "cpus": "3"
+  },
+  "go1_terrain": {
+   "us_per_step": 15.2317,
+   "us_per_step_all": [
+    16.7337,
+    15.3053,
+    15.2317,
+    15.1041,
+    14.9296
+   ],
+   "ref_us_per_step_all": [
+    24.9295,
+    25.0358,
+    23.8962,
+    23.1395,
+    23.5131
+   ],
+   "ratio": 0.6374109691080591,
+   "ratio_all": [
+    0.6712408993361278,
+    0.6113365660374345,
+    0.6374109691080591,
+    0.6527409840316342,
+    0.6349481778242767
+   ],
+   "iters_per_step": 2.8653,
+   "ncon": 3.40235,
+   "nefc": 20.4141,
+   "nv": 18,
+   "timers": {
+    "step": 15.1846,
+    "forward": 14.352,
+    "inverse": 0,
+    "position": 7.53721,
+    "velocity": 0.763488,
+    "actuation": 0.229824,
+    "constraint": 5.41855,
+    "advance": 0.724852,
+    "pos_kinematics": 1.08055,
+    "pos_inertia": 0.52406,
+    "pos_collision": 5.00282,
+    "pos_make": 0.699394,
+    "pos_project": 0.0222,
+    "col_broadphase": 0.937301,
+    "col_narrowphase": 3.9875,
+    "other": 0.510649
+   },
+   "cpus": "2"
+  },
+  "humanoid": {
+   "us_per_step": 13.9638,
+   "us_per_step_all": [
+    13.9395,
+    13.9506,
+    13.9638,
+    14.0415,
+    14.0347
+   ],
+   "ref_us_per_step_all": [
+    24.5808,
+    24.2553,
+    23.67,
+    24.022,
+    24.4734
+   ],
+   "ratio": 0.5751567698606078,
+   "ratio_all": [
+    0.5670889474711971,
+    0.5751567698606078,
+    0.589936628643853,
+    0.5845266838731163,
+    0.5734675198378648
+   ],
+   "iters_per_step": 1.2863,
+   "ncon": 12.9442,
+   "nefc": 46.142,
+   "nv": 27,
+   "timers": {
+    "step": 13.9026,
+    "forward": 12.9866,
+    "inverse": 0,
+    "position": 7.12819,
+    "velocity": 1.14186,
+    "actuation": 0.298411,
+    "constraint": 4.23477,
+    "advance": 0.794946,
+    "pos_kinematics": 1.40004,
+    "pos_inertia": 0.946618,
+    "pos_collision": 3.06211,
+    "pos_make": 1.47209,
+    "pos_project": 0.0241455,
+    "col_broadphase": 0.934149,
+    "col_narrowphase": 2.04539,
+    "other": 0.304397
+   },
+   "cpus": "18"
+  },
+  "humanoid100": {
+   "us_per_step": 203.027,
+   "us_per_step_all": [
+    202.897,
+    204.515,
+    203.027,
+    203.136,
+    202.692
+   ],
+   "ref_us_per_step_all": [
+    313.977,
+    315.486,
+    317.983,
+    316.203,
+    319.011
+   ],
+   "ratio": 0.6424227474122637,
+   "ratio_all": [
+    0.6462161241110018,
+    0.6482538052401691,
+    0.6384838183173314,
+    0.6424227474122637,
+    0.6353762095977882
+   ],
+   "iters_per_step": 1.16188,
+   "ncon": 181.551,
+   "nefc": 791.228,
+   "nv": 627,
+   "timers": {
+    "step": 203.06,
+    "forward": 195.903,
+    "inverse": 0,
+    "position": 79.748,
+    "velocity": 12.4362,
+    "actuation": 0.409567,
+    "constraint": 103.107,
+    "advance": 5.7877,
+    "pos_kinematics": 5.86875,
+    "pos_inertia": 2.04536,
+    "pos_collision": 52.7763,
+    "pos_make": 18.8053,
+    "pos_project": 0.023796,
+    "col_broadphase": 6.27133,
+    "col_narrowphase": 46.4164,
+    "other": 1.57221
+   },
+   "cpus": "13"
+  },
+  "humanoid100_threads": {
+   "us_per_step": 161.078,
+   "us_per_step_all": [
+    160.997,
+    161.419,
+    160.996,
+    161.078,
+    161.629
+   ],
+   "ref_us_per_step_all": [
+    249.698,
+    249.883,
+    251.069,
+    244.208,
+    251.835
+   ],
+   "ratio": 0.6447668783890941,
+   "ratio_all": [
+    0.6447668783890941,
+    0.6459783178527551,
+    0.6412420489984826,
+    0.6595934613116687,
+    0.6418051501975499
+   ],
+   "iters_per_step": 1.16188,
+   "ncon": 181.551,
+   "nefc": 791.228,
+   "nv": 627,
+   "timers": {
+    "step": 160.918,
+    "forward": 153.704,
+    "inverse": 0,
+    "position": 84.7349,
+    "velocity": 12.7978,
+    "actuation": 0.432477,
+    "constraint": 55.5252,
+    "advance": 5.84348,
+    "pos_kinematics": 7.1646,
+    "pos_inertia": 2.89309,
+    "pos_collision": 45.8453,
+    "pos_make": 28.5771,
+    "pos_project": 0.0242347,
+    "col_broadphase": 6.59254,
+    "col_narrowphase": 39.1457,
+    "other": 1.58405
+   },
+   "cpus": "18,19,20"
+  },
+  "humanoid_cg": {
+   "us_per_step": 24.6001,
+   "us_per_step_all": [
+    24.4914,
+    24.6209,
+    24.6001,
+    26.8071,
+    23.9239
+   ],
+   "ref_us_per_step_all": [
+    36.6006,
+    35.1329,
+    36.8698,
+    36.7878,
+    34.0185
+   ],
+   "ratio": 0.7007932735413245,
+   "ratio_all": [
+    0.6691529647054966,
+    0.7007932735413245,
+    0.667215444618631,
+    0.728695382708398,
+    0.7032614606758086
+   ],
+   "iters_per_step": 18.1389,
+   "ncon": 12.9457,
+   "nefc": 46.1485,
+   "nv": 27,
+   "timers": {
+    "step": 24.5813,
+    "forward": 23.6707,
+    "inverse": 0,
+    "position": 7.15643,
+    "velocity": 1.14635,
+    "actuation": 0.293896,
+    "constraint": 14.8915,
+    "advance": 0.788719,
+    "pos_kinematics": 1.3969,
+    "pos_inertia": 0.943173,
+    "pos_collision": 3.09771,
+    "pos_make": 1.4728,
+    "pos_project": 0.0240489,
+    "col_broadphase": 0.938066,
+    "col_narrowphase": 2.07689,
+    "other": 0.304356
+   },
+   "cpus": "6"
+  },
+  "humanoid_elliptic": {
+   "us_per_step": 14.0815,
+   "us_per_step_all": [
+    14.0181,
+    14.0452,
+    14.4824,
+    14.0976,
+    14.0815
+   ],
+   "ref_us_per_step_all": [
+    24.1322,
+    24.3119,
+    23.5762,
+    24.3081,
+    24.7971
+   ],
+   "ratio": 0.5799548298715244,
+   "ratio_all": [
+    0.5808877764977913,
+    0.5777088586247886,
+    0.6142805032193484,
+    0.5799548298715244,
+    0.5678688233704747
+   ],
+   "iters_per_step": 1.33995,
+   "ncon": 12.8261,
+   "nefc": 36.503,
+   "nv": 27,
+   "timers": {
+    "step": 14.0628,
+    "forward": 13.152,
+    "inverse": 0,
+    "position": 7.01592,
+    "velocity": 1.11342,
+    "actuation": 0.295051,
+    "constraint": 4.54504,
+    "advance": 0.791023,
+    "pos_kinematics": 1.4122,
+    "pos_inertia": 0.950913,
+    "pos_collision": 3.00864,
+    "pos_make": 1.40009,
+    "pos_project": 0.0237125,
+    "col_broadphase": 0.947554,
+    "col_narrowphase": 1.97877,
+    "other": 0.302307
+   },
+   "cpus": "16"
+  },
+  "humanoid_implicitfast": {
+   "us_per_step": 13.6187,
+   "us_per_step_all": [
+    13.6984,
+    13.5326,
+    13.651,
+    13.6187,
+    13.4625
+   ],
+   "ref_us_per_step_all": [
+    22.2149,
+    22.6369,
+    22.6392,
+    23.3357,
+    22.9322
+   ],
+   "ratio": 0.5978115377989036,
+   "ratio_all": [
+    0.6166311799738013,
+    0.5978115377989036,
+    0.6029806706950775,
+    0.5835993777773969,
+    0.5870566277984668
+   ],
+   "iters_per_step": 1.2863,
+   "ncon": 12.9442,
+   "nefc": 46.142,
+   "nv": 27,
+   "timers": {
+    "step": 13.4996,
+    "forward": 12.3451,
+    "inverse": 0,
+    "position": 6.76456,
+    "velocity": 1.11326,
+    "actuation": 0.28115,
+    "constraint": 4.01332,
+    "advance": 1.03759,
+    "pos_kinematics": 1.33192,
+    "pos_inertia": 0.90986,
+    "pos_collision": 2.89149,
+    "pos_make": 1.39829,
+    "pos_project": 0.0227375,
+    "col_broadphase": 0.886879,
+    "col_narrowphase": 1.92669,
+    "other": 0.28973
+   },
+   "cpus": "10"
+  },
+  "humanoid_pgs": {
+   "us_per_step": 28.0923,
+   "us_per_step_all": [
+    27.9698,
+    28.0239,
+    28.1277,
+    28.1306,
+    28.0923
+   ],
+   "ref_us_per_step_all": [
+    49.3702,
+    50.1574,
+    50.787,
+    50.0563,
+    50.1939
+   ],
+   "ratio": 0.5596755781080969,
+   "ratio_all": [
+    0.5665320375449158,
+    0.5587191521091603,
+    0.5538366117313486,
+    0.5619792114079547,
+    0.5596755781080969
+   ],
+   "iters_per_step": 25.3529,
+   "ncon": 12.8131,
+   "nefc": 36.4382,
+   "nv": 27,
+   "timers": {
+    "step": 28.0525,
+    "forward": 27.1367,
+    "inverse": 0,
+    "position": 10.242,
+    "velocity": 1.11708,
+    "actuation": 0.294321,
+    "constraint": 15.3002,
+    "advance": 0.796263,
+    "pos_kinematics": 1.39633,
+    "pos_inertia": 0.955665,
+    "pos_collision": 2.98895,
+    "pos_make": 1.37832,
+    "pos_project": 3.30105,
+    "col_broadphase": 0.9314,
+    "col_narrowphase": 1.97448,
+    "other": 0.302559
+   },
+   "cpus": "6"
+  },
+  "humanoid_rk4": {
+   "us_per_step": 51.9772,
+   "us_per_step_all": [
+    52.7776,
+    52.1972,
+    51.8109,
+    51.6746,
+    51.9772
+   ],
+   "ref_us_per_step_all": [
+    89.9882,
+    87.8677,
+    87.6796,
+    85.9447,
+    90.0099
+   ],
+   "ratio": 0.5909116829912545,
+   "ratio_all": [
+    0.5864946737461133,
+    0.5940430897815694,
+    0.5909116829912545,
+    0.6012540622051156,
+    0.5774609237428328
+   ],
+   "iters_per_step": 1.2664,
+   "ncon": 12.3141,
+   "nefc": 43.5604,
+   "nv": 27,
+   "timers": {
+    "step": 51.7722,
+    "forward": 12.7392,
+    "inverse": 0,
+    "position": 7.07823,
+    "velocity": 1.12672,
+    "actuation": 0.293362,
+    "constraint": 4.04651,
+    "advance": 0,
+    "pos_kinematics": 1.38622,
+    "pos_inertia": 0.976201,
+    "pos_collision": 3.05079,
+    "pos_make": 1.41931,
+    "pos_project": 0.0239354,
+    "col_broadphase": 0.944101,
+    "col_narrowphase": 2.02374,
+    "other": 39.2274
+   },
+   "cpus": "13"
+  },
+  "ms_human_walk": {
+   "us_per_step": 141.472,
+   "us_per_step_all": [
+    142.107,
+    141.089,
+    141.275,
+    141.884,
+    141.472
+   ],
+   "ref_us_per_step_all": [
+    350.801,
+    349.725,
+    347.734,
+    345.95,
+    345.301
+   ],
+   "ratio": 0.40627318582594746,
+   "ratio_all": [
+    0.4050929159266935,
+    0.4034284080348845,
+    0.40627318582594746,
+    0.41012863130510185,
+    0.40970631420123316
+   ],
+   "iters_per_step": 1.75063,
+   "ncon": 5.56842,
+   "nefc": 68.3664,
+   "nv": 85,
+   "timers": {
+    "step": 141.217,
+    "forward": 135.426,
+    "inverse": 0,
+    "position": 80.8152,
+    "velocity": 11.8603,
+    "actuation": 17.5909,
+    "constraint": 23.6028,
+    "advance": 5.52697,
+    "pos_kinematics": 66.3168,
+    "pos_inertia": 5.9885,
+    "pos_collision": 2.65347,
+    "pos_make": 5.60402,
+    "pos_project": 0.0244237,
+    "col_broadphase": 1.31552,
+    "col_narrowphase": 1.24845,
+    "other": 1.82048
+   },
+   "cpus": "21"
+  },
+  "sharpa_baoding": {
+   "us_per_step": 18.0254,
+   "us_per_step_all": [
+    18.0254,
+    17.9601,
+    18.0548,
+    17.9693,
+    18.1937
+   ],
+   "ref_us_per_step_all": [
+    29.0495,
+    29.0581,
+    29.2623,
+    29.1281,
+    28.985
+   ],
+   "ratio": 0.6180755107870095,
+   "ratio_all": [
+    0.6205063770460766,
+    0.6180755107870095,
+    0.6169986638097484,
+    0.616906011720641,
+    0.6276936346386062
+   ],
+   "iters_per_step": 2.94199,
+   "ncon": 5.3506,
+   "nefc": 16.8589,
+   "nv": 35,
+   "timers": {
+    "step": 17.9107,
+    "forward": 16.543,
+    "inverse": 0,
+    "position": 6.88666,
+    "velocity": 1.4501,
+    "actuation": 0.393803,
+    "constraint": 7.14671,
+    "advance": 1.22369,
+    "pos_kinematics": 1.72987,
+    "pos_inertia": 0.520106,
+    "pos_collision": 3.41172,
+    "pos_make": 0.976011,
+    "pos_project": 0.0245151,
+    "col_broadphase": 1.6768,
+    "col_narrowphase": 1.64705,
+    "other": 0.809688
+   },
+   "cpus": "21"
+  },
+  "stonehenge": {
+   "us_per_step": 201.773,
+   "us_per_step_all": [
+    202.115,
+    201.695,
+    201.877,
+    201.773,
+    201.282
+   ],
+   "ref_us_per_step_all": [
+    336.22,
+    335.563,
+    335.431,
+    335.006,
+    336.178
+   ],
+   "ratio": 0.6011391350901195,
+   "ratio_all": [
+    0.6011391350901195,
+    0.6010644796953181,
+    0.6018435982362991,
+    0.6022966752834278,
+    0.5987363837014915
+   ],
+   "iters_per_step": 0.971112,
+   "ncon": 359.251,
+   "nefc": 1437.01,
+   "nv": 456,
+   "timers": {
+    "step": 202.053,
+    "forward": 199.069,
+    "inverse": 0,
+    "position": 69.823,
+    "velocity": 10.55,
+    "actuation": 0.122695,
+    "constraint": 118.363,
+    "advance": 1.94149,
+    "pos_kinematics": 3.49303,
+    "pos_inertia": 0.940719,
+    "pos_collision": 29.2214,
+    "pos_make": 35.9163,
+    "pos_project": 0.0240202,
+    "col_broadphase": 4.2665,
+    "col_narrowphase": 24.8706,
+    "other": 1.25251
+   },
+   "cpus": "10"
+  }
+ },
+ "errors": {}
+}
